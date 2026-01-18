@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unibond App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      width: 360px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .link {
+      color: #007bff;
+      cursor: pointer;
+      margin-top: 15px;
+      display: inline-block;
+    }
+
+    .logout {
+      background: #ff4d4d;
+    }
+
+    .logout:hover {
+      background: #e60000;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+  <h2>Login</h2>
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <div class="link" onclick="showSignup()">Create new account</div>
+</div>
+
+<!-- SIGNUP -->
+<div class="card" id="signupBox" style="display:none;">
+  <h2>Signup</h2>
+  <input id="signupEmail" placeholder="Email">
+  <input id="signupPassword" type="password" placeholder="Password">
+  <button onclick="signup()">Create Account</button>
+  <div class="link" onclick="showLogin()">Already have account?</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card" id="dashboardBox" style="display:none;">
+  <h2>🎉 Dashboard</h2>
+  <p>You are logged in as:</p>
+  <b id="userEmail"></b>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+  const loginBox = document.getElementById("loginBox");
+  const signupBox = document.getElementById("signupBox");
+  const dashboardBox = document.getElementById("dashboardBox");
+
+  const loggedUser = localStorage.getItem("loggedInUser");
+  if (loggedUser) showDashboard(loggedUser);
+
+  function showSignup() {
+    loginBox.style.display = "none";
+    signupBox.style.display = "block";
+  }
+
+  function showLogin() {
+    signupBox.style.display = "none";
+    loginBox.style.display = "block";
+  }
+
+  function signup() {
+    const email = signupEmail.value.trim();
+    const pass = signupPassword.value.trim();
+
+    if (!email || !pass) return alert("Fill all fields");
+
+    localStorage.setItem("user_" + email, pass);
+    alert("Account created ✅");
+    showLogin();
+  }
+
+  function login() {
+    const email = loginEmail.value.trim();
+    const pass = loginPassword.value.trim();
+
+    const savedPass = localStorage.getItem("user_" + email);
+
+    if (savedPass === pass) {
+      localStorage.setItem("loggedInUser", email);
+      showDashboard(email);
+    } else {
+      alert("Invalid login ❌");
+    }
+  }
+
+  function showDashboard(email) {
+    loginBox.style.display = "none";
+    signupBox.style.display = "none";
+    dashboardBox.style.display = "block";
+    userEmail.innerText = email;
+  }
+
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
